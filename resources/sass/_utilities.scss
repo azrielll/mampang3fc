@@ -1,0 +1,56 @@
+// Utility Classes
+
+// Text utilities
+.text-orange { color: $primary !important; }
+.text-muted { color: $text-secondary !important; }
+
+// Background utilities
+.bg-orange { background-color: $primary !important; }
+.bg-dark-custom { background-color: $dark !important; }
+
+// Spacing utilities
+.mb-custom { margin-bottom: 2rem; }
+.mt-custom { margin-top: 2rem; }
+
+// Display utilities
+.d-flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+// Shadow utilities
+.shadow-custom { box-shadow: $box-shadow !important; }
+.shadow-lg-custom { box-shadow: $box-shadow-lg !important; }
+
+// Border utilities
+.border-orange { border-color: $primary !important; }
+
+// Animation utilities
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fade-in {
+  animation: fadeIn 0.3s ease;
+}
+
+// Responsive utilities
+.mobile-only {
+  @media (min-width: 769px) {
+    display: none !important;
+  }
+}
+
+.desktop-only {
+  @media (max-width: 768px) {
+    display: none !important;
+  }
+}

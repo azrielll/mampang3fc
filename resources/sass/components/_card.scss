@@ -1,0 +1,77 @@
+// Card Component
+.card {
+  background: $white;
+  border-radius: $card-border-radius;
+  box-shadow: $box-shadow;
+  border: none;
+  margin-bottom: 1.5rem;
+
+  .card-header {
+    background: $secondary;
+    color: $white;
+    padding: 1rem $card-padding;
+    border-radius: $card-border-radius $card-border-radius 0 0;
+    font-weight: $font-weight-semibold;
+    border-bottom: none;
+  }
+
+  .card-body {
+    padding: $card-padding;
+  }
+
+  .card-footer {
+    background: transparent;
+    border-top: 1px solid $border-color;
+    padding: 1rem $card-padding;
+  }
+}
+
+// Stat Card (Dashboard)
+.stat-card {
+  background: $white;
+  border-radius: $card-border-radius;
+  box-shadow: $box-shadow;
+  padding: 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  transition: $transition-fast;
+
+  &:hover {
+    box-shadow: $box-shadow-lg;
+    transform: translateY(-2px);
+  }
+
+  .stat-icon {
+    width: 60px;
+    height: 60px;
+    border-radius: $border-radius-lg;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    color: $white;
+
+    &.primary { background: $primary; }
+    &.success { background: $success; }
+    &.danger { background: $danger; }
+    &.info { background: $info; }
+  }
+
+  .stat-content {
+    flex: 1;
+
+    .stat-label {
+      font-size: $font-size-sm;
+      color: $text-secondary;
+      margin-bottom: 0.25rem;
+    }
+
+    .stat-value {
+      font-size: 1.75rem;
+      font-weight: $font-weight-bold;
+      color: $secondary;
+      margin: 0;
+    }
+  }
+}

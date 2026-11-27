@@ -1,0 +1,85 @@
+// Button Component
+.btn {
+  padding: $button-padding-y $button-padding-x;
+  border-radius: $btn-border-radius;
+  font-weight: $font-weight-semibold;
+  transition: $transition-fast;
+  border: none;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+
+  &:hover {
+    transform: translateY(-1px);
+    box-shadow: $box-shadow;
+  }
+
+  &:active {
+    transform: translateY(0);
+  }
+
+  &.btn-primary {
+    background: $primary;
+    color: $white;
+
+    &:hover {
+      background: darken($primary, 10%);
+      box-shadow: $box-shadow-lg;
+    }
+  }
+
+  &.btn-secondary {
+    background: transparent;
+    color: $primary;
+    border: 2px solid $primary;
+
+    &:hover {
+      background: $primary;
+      color: $white;
+    }
+  }
+
+  &.btn-success {
+    background: $success;
+    color: $white;
+
+    &:hover {
+      background: darken($success, 10%);
+    }
+  }
+
+  &.btn-danger {
+    background: $danger;
+    color: $white;
+
+    &:hover {
+      background: darken($danger, 10%);
+    }
+  }
+
+  &.btn-sm {
+    padding: 0.5rem 1rem;
+    font-size: $font-size-sm;
+  }
+
+  &.btn-lg {
+    padding: 1rem 2rem;
+    font-size: $font-size-lg;
+  }
+
+  &.btn-icon {
+    width: $icon-button-size;
+    height: $icon-button-size;
+    padding: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+  }
+}
+
+.btn-group {
+  display: flex;
+  gap: 0.5rem;
+}

@@ -1,0 +1,97 @@
+// Table Component
+.table-container {
+  background: $white;
+  border-radius: $card-border-radius;
+  box-shadow: $box-shadow;
+  overflow: hidden;
+}
+
+.table {
+  margin-bottom: 0;
+
+  thead {
+    tr {
+      background: $dark;
+
+      th {
+        color: $white;
+        font-weight: $font-weight-semibold;
+        padding: 0.75rem 1rem;
+        border: none;
+        font-size: $font-size-sm;
+        text-transform: uppercase;
+      }
+    }
+  }
+
+  tbody {
+    tr {
+      border-bottom: 1px solid $border-color;
+      transition: $transition-fast;
+
+      &:hover {
+        background: $light;
+      }
+
+      td {
+        padding: 1rem;
+        vertical-align: middle;
+
+        .user-avatar {
+          width: 40px;
+          height: 40px;
+          border-radius: 50%;
+          object-fit: cover;
+        }
+
+        .user-info {
+          display: flex;
+          align-items: center;
+          gap: 0.75rem;
+
+          .user-name {
+            font-weight: $font-weight-semibold;
+            color: $secondary;
+            margin: 0;
+          }
+
+          .user-meta {
+            font-size: $font-size-sm;
+            color: $text-secondary;
+            margin: 0;
+          }
+        }
+      }
+    }
+  }
+}
+
+.table-actions {
+  display: flex;
+  gap: 0.5rem;
+  justify-content: center;
+}
+
+// Table Header Actions
+.table-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.25rem;
+  border-bottom: 1px solid $border-color;
+
+  @media (max-width: 768px) {
+    flex-direction: column;
+    gap: 1rem;
+    align-items: stretch;
+  }
+
+  .table-search {
+    max-width: 300px;
+    flex: 1;
+
+    @media (max-width: 768px) {
+      max-width: 100%;
+    }
+  }
+}

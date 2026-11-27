@@ -1,0 +1,44 @@
+// Badge Component
+.badge {
+  padding: 0.25rem 0.75rem;
+  border-radius: $badge-border-radius;
+  font-size: $font-size-xs;
+  font-weight: $font-weight-semibold;
+  display: inline-block;
+
+  &.badge-primary { background: $primary; color: $white; }
+  &.badge-success { background: $success; color: $white; }
+  &.badge-danger { background: $danger; color: $white; }
+  &.badge-warning { background: $warning; color: $secondary; }
+  &.badge-info { background: $info; color: $white; }
+  &.badge-light { background: $border-color; color: $secondary; }
+  &.badge-dark { background: $dark; color: $white; }
+}
+
+// Status Badge (Presensi)
+.status-badge {
+  &.status-hadir {
+    background: $status-hadir;
+    color: $white;
+  }
+
+  &.status-izin,
+  &.status-sakit,
+  &.status-alpa {
+    background: $status-izin;
+    color: $text-secondary;
+  }
+}
+
+// Status Badge (Siswa)
+.status-siswa {
+  &.aktif {
+    background: $success;
+    color: $white;
+  }
+
+  &.tidak-aktif {
+    background: $danger;
+    color: $white;
+  }
+}

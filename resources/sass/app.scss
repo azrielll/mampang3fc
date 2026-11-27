@@ -1,0 +1,73 @@
+// Import Variables
+@import 'variables';
+
+// Import Bootstrap
+@import 'bootstrap/scss/bootstrap';
+
+// Import Font Awesome
+@import '@fortawesome/fontawesome-free/scss/fontawesome';
+@import '@fortawesome/fontawesome-free/scss/solid';
+@import '@fortawesome/fontawesome-free/scss/regular';
+@import '@fortawesome/fontawesome-free/scss/brands';
+
+// Custom Styles
+@import 'components/sidebar';
+@import 'components/topbar';
+@import 'components/card';
+@import 'components/button';
+@import 'components/form';
+@import 'components/table';
+@import 'components/badge';
+@import 'components/navbar';
+
+// Utilities
+@import 'utilities';
+
+// Global Styles
+body {
+  font-family: $font-family-base;
+  font-size: $font-size-base;
+  line-height: $line-height-base;
+  color: $body-color;
+  background-color: $body-bg;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: $font-family-heading;
+  font-weight: $font-weight-bold;
+  line-height: $line-height-heading;
+}
+
+h1 { font-size: $font-size-h1; }
+h2 { font-size: $font-size-h2; }
+h3 { font-size: $font-size-h3; }
+
+.page-title {
+  font-size: $font-size-h1;
+  font-weight: $font-weight-bold;
+  margin-bottom: 1.5rem;
+  color: $secondary;
+}
+
+.section-title {
+  font-size: $font-size-h2;
+  font-weight: $font-weight-bold;
+  margin-bottom: 1rem;
+  color: $secondary;
+}
+
+// Layout
+.app-wrapper {
+  display: flex;
+  min-height: 100vh;
+}
+
+.main-content {
+  flex: 1;
+  padding: 2rem;
+  background: $light;
+
+  @media (max-width: 768px) {
+    padding: 1rem;
+  }
+}

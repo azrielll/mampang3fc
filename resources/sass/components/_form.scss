@@ -1,0 +1,78 @@
+// Form Component
+.form-control {
+  height: $input-height;
+  border: 1px solid $input-border-color;
+  border-radius: $border-radius;
+  padding: 0.75rem 1rem;
+  font-size: $font-size-base;
+  transition: $transition-fast;
+
+  &:focus {
+    border-color: $input-focus-border-color;
+    box-shadow: $input-focus-box-shadow;
+    outline: none;
+  }
+}
+
+textarea.form-control {
+  height: auto;
+  min-height: 100px;
+}
+
+.form-label {
+  font-weight: $font-weight-semibold;
+  color: $secondary;
+  margin-bottom: 0.5rem;
+}
+
+.form-select {
+  height: $input-height;
+  border: 1px solid $input-border-color;
+  border-radius: $border-radius;
+  padding: 0.75rem 1rem;
+  background-position: right 0.75rem center;
+}
+
+.input-group {
+  .input-group-text {
+    background: $light;
+    border: 1px solid $input-border-color;
+    color: $text-secondary;
+  }
+}
+
+.form-check {
+  .form-check-input {
+    width: 1.25rem;
+    height: 1.25rem;
+    border: 2px solid $border-color;
+
+    &:checked {
+      background-color: $primary;
+      border-color: $primary;
+    }
+
+    &:focus {
+      box-shadow: 0 0 0 3px rgba($primary, 0.1);
+    }
+  }
+
+  .form-check-label {
+    margin-left: 0.5rem;
+  }
+}
+
+.invalid-feedback {
+  display: block;
+  color: $danger;
+  font-size: $font-size-sm;
+  margin-top: 0.25rem;
+}
+
+.form-control.is-invalid {
+  border-color: $danger;
+
+  &:focus {
+    box-shadow: 0 0 0 3px rgba($danger, 0.1);
+  }
+}

@@ -1,0 +1,104 @@
+// Topbar Component
+.topbar {
+  height: $topbar-height;
+  background: $white;
+  box-shadow: $box-shadow-sm;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 2rem;
+  position: sticky;
+  top: 0;
+  z-index: 998;
+
+  @media (max-width: 768px) {
+    padding: 0 1rem;
+  }
+
+  .topbar-left {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+
+    .menu-toggle {
+      display: none;
+      background: none;
+      border: none;
+      font-size: 1.5rem;
+      color: $secondary;
+      cursor: pointer;
+
+      @media (max-width: 768px) {
+        display: block;
+      }
+    }
+
+    .page-title {
+      font-size: 1.5rem;
+      font-weight: $font-weight-bold;
+      margin: 0;
+      color: $secondary;
+
+      @media (max-width: 768px) {
+        font-size: 1.25rem;
+      }
+    }
+  }
+
+  .topbar-right {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+
+    .user-profile {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      cursor: pointer;
+      padding: 0.5rem;
+      border-radius: $border-radius;
+      transition: $transition-fast;
+
+      &:hover {
+        background: $light;
+      }
+
+      .user-avatar {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        object-fit: cover;
+        background: $primary;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: $white;
+        font-weight: $font-weight-bold;
+      }
+
+      .user-info {
+        @media (max-width: 576px) {
+          display: none;
+        }
+
+        .user-name {
+          font-weight: $font-weight-semibold;
+          color: $secondary;
+          font-size: $font-size-sm;
+          margin: 0;
+        }
+
+        .user-role {
+          font-size: $font-size-xs;
+          color: $text-secondary;
+          margin: 0;
+        }
+      }
+
+      .dropdown-icon {
+        color: $text-secondary;
+        font-size: 0.875rem;
+      }
+    }
+  }
+}

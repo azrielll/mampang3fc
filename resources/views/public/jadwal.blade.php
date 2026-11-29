@@ -1,67 +1,50 @@
-@extends('layouts.app')
+@extends('layouts.public')
 
 @section('title', 'Jadwal Latihan - Mampang 3 FC')
 
 @section('content')
-    <nav class="navbar navbar-expand-lg navbar-public">
-        <div class="container">
-            <a class="navbar-brand" href="{{ route('home') }}">MAMPANG 3 FC</a>
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
-                <span class="navbar-toggler-icon"></span>
-            </button>
-            <div class="collapse navbar-collapse" id="navbarNav">
-                <ul class="navbar-nav ms-auto">
-                    <li class="nav-item"><a class="nav-link" href="{{ route('home') }}">Beranda</a></li>
-                    <li class="nav-item"><a class="nav-link active" href="{{ route('public.jadwal') }}">Jadwal</a></li>
-                    <li class="nav-item"><a class="nav-link" href="{{ route('public.pertandingan') }}">Pertandingan</a></li>
-                    <li class="nav-item"><a class="nav-link" href="{{ route('public.berita') }}">Berita</a></li>
-                    <li class="nav-item"><a class="nav-link" href="{{ route('public.prestasi') }}">Prestasi</a></li>
-                    <li class="nav-item"><a class="btn btn-login ms-2" href="{{ route('login') }}">Masuk</a></li>
-                </ul>
-            </div>
+    <div class="mx-auto max-w-[1140px] px-6 py-12">
+        <div class="mb-10">
+            <p class="text-[10px] font-bold uppercase tracking-[2.16px] text-brand-orange">AGENDA TIM</p>
+            <h1 class="mt-1 font-display text-4xl md:text-5xl font-bold text-black">JADWAL LATIHAN</h1>
+            <p class="mt-2 text-sm font-semibold text-[#6e6e6e]">Lapangan SDN Mampang 3 &amp; Lapangan Mini Soccer Silika Pasput</p>
         </div>
-    </nav>
 
-    <div class="container my-5">
-        <h1 class="page-title">Jadwal Latihan</h1>
-        
-        <div class="card">
-            <div class="card-body">
-                @if($jadwal->count() > 0)
-                    <div class="table-responsive">
-                        <table class="table">
-                            <thead>
-                                <tr>
-                                    <th>Tanggal</th>
-                                    <th>Waktu</th>
-                                    <th>Kelompok</th>
-                                    <th>Lokasi</th>
-                                    <th>Materi</th>
+        <div class="overflow-hidden rounded-2xl bg-white shadow-sm">
+            @if($jadwal->count() > 0)
+                <div class="overflow-x-auto">
+                    <table class="w-full min-w-[640px] border-collapse text-left text-sm">
+                        <thead>
+                            <tr class="bg-brand-dark font-display text-xs font-bold uppercase tracking-wider text-white">
+                                <th class="px-6 py-4">Tanggal</th>
+                                <th class="px-6 py-4">Waktu</th>
+                                <th class="px-6 py-4">Kelompok</th>
+                                <th class="px-6 py-4">Lokasi</th>
+                                <th class="px-6 py-4">Materi</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-gray-100">
+                            @foreach($jadwal as $j)
+                                <tr class="transition hover:bg-gray-50">
+                                    <td class="px-6 py-4 font-bold text-black">{{ $j->tanggal->format('d M Y') }}</td>
+                                    <td class="px-6 py-4 font-semibold text-brand-orange">{{ $j->waktu_mulai }} - {{ $j->waktu_selesai }}</td>
+                                    <td class="px-6 py-4">
+                                        <span class="rounded-md bg-brand-dark px-2.5 py-1 text-xs font-bold text-white">
+                                            {{ $j->kelompokUsia->nama ?? '-' }}
+                                        </span>
+                                    </td>
+                                    <td class="px-6 py-4 text-[#6e6e6e]">{{ $j->lokasi }}</td>
+                                    <td class="px-6 py-4 text-gray-800">{{ $j->materi ?? '-' }}</td>
                                 </tr>
-                            </thead>
-                            <tbody>
-                                @foreach($jadwal as $j)
-                                    <tr>
-                                        <td>{{ $j->tanggal->format('d M Y') }}</td>
-                                        <td>{{ $j->waktu_mulai }} - {{ $j->waktu_selesai }}</td>
-                                        <td>{{ $j->kelompokUsia->nama }}</td>
-                                        <td>{{ $j->lokasi }}</td>
-                                        <td>{{ $j->materi ?? '-' }}</td>
-                                    </tr>
-                                @endforeach
-                            </tbody>
-                        </table>
-                    </div>
-                @else
-                    <p class="text-muted text-center">Tidak ada jadwal latihan mendatang.</p>
-                @endif
-            </div>
+                            @endforeach
+                        </tbody>
+                    </table>
+                </div>
+            @else
+                <div class="p-12 text-center">
+                    <p class="text-sm font-semibold text-[#6e6e6e]">Tidak ada jadwal latihan mendatang.</p>
+                </div>
+            @endif
         </div>
     </div>
-
-    <footer class="bg-dark text-white py-4 mt-5">
-        <div class="container text-center">
-            <p class="mb-0">&copy; {{ date('Y') }} Mampang 3 FC - Ekskul Sepak Bola SDN Mampang 3</p>
-        </div>
-    </footer>
 @endsection

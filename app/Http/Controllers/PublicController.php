@@ -37,7 +37,8 @@ class PublicController extends Controller
     public function beritaDetail($slug)
     {
         $informasi = Informasi::published()->where('slug', $slug)->firstOrFail();
-        return view('public.berita-detail', compact('informasi'));
+        $allInformasi = Informasi::published()->latest()->take(12)->get();
+        return view('public.berita-detail', compact('informasi', 'allInformasi'));
     }
 
     public function jadwal()
@@ -57,22 +58,33 @@ class PublicController extends Controller
 
     public function searchSiswa(Request $request)
     {
-        $query = $request->get('q', '');
-        $siswa = collect();
-        if (strlen($query) >= 2) {
-            $siswa = Siswa::with('kelompokUsia', 'riwayatGol')
-                ->where('status', 'aktif')
-                ->where('nama', 'like', "%{$query}%")
-                ->orderBy('nama')
-                ->take(20)
-                ->get();
+        $query = trim((string) $request->get('q', ''));
+        $siswaQuery = Siswa::with('kelompokUsia', 'riwayatGol')
+            ->where('status', 'aktif')
+            ->orderBy('nama');
+
+        if (strlen($query) >= 1) {
+            $siswaQuery->where(function ($q) use ($query) {
+                $q->where('nama', 'like', "%{$query}%")
+                  ->orWhere('nis', 'like', "%{$query}%");
+            });
         }
-        return view('public.cari-siswa', compact('siswa', 'query'));
+
+        $siswa = $siswaQuery->get();
+        $informasi = Informasi::published()->latest()->take(10)->get();
+
+        return view('public.cari-siswa', compact('siswa', 'query', 'informasi'));
     }
 
     public function profilSiswa($id)
     {
-        $siswa = Siswa::with('kelompokUsia', 'riwayatGol')->findOrFail($id);
+        $siswa = Siswa::with('kelompokUsia', 'riwayatGol', 'prestasi', 'penilaian')->findOrFail($id);
         return view('public.profil-siswa', compact('siswa'));
+    }
+
+    public function prestasi()
+    {
+        $prestasi = Prestasi::with('siswa')->orderBy('tanggal', 'desc')->get();
+        return view('public.prestasi', compact('prestasi'));
     }
 }

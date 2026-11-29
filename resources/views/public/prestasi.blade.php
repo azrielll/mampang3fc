@@ -1,59 +1,44 @@
-@extends('layouts.app')
+@extends('layouts.public')
 
 @section('title', 'Prestasi - Mampang 3 FC')
 
 @section('content')
-    <nav class="navbar navbar-expand-lg navbar-public">
-        <div class="container">
-            <a class="navbar-brand" href="{{ route('home') }}">MAMPANG 3 FC</a>
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
-                <span class="navbar-toggler-icon"></span>
-            </button>
-            <div class="collapse navbar-collapse" id="navbarNav">
-                <ul class="navbar-nav ms-auto">
-                    <li class="nav-item"><a class="nav-link" href="{{ route('home') }}">Beranda</a></li>
-                    <li class="nav-item"><a class="nav-link" href="{{ route('public.jadwal') }}">Jadwal</a></li>
-                    <li class="nav-item"><a class="nav-link" href="{{ route('public.pertandingan') }}">Pertandingan</a></li>
-                    <li class="nav-item"><a class="nav-link" href="{{ route('public.berita') }}">Berita</a></li>
-                    <li class="nav-item"><a class="nav-link active" href="{{ route('public.prestasi') }}">Prestasi</a></li>
-                    <li class="nav-item"><a class="btn btn-login ms-2" href="{{ route('login') }}">Masuk</a></li>
-                </ul>
-            </div>
+    <div class="mx-auto max-w-[1140px] px-6 py-12">
+        <div class="mb-10">
+            <p class="text-[10px] font-bold uppercase tracking-[2.16px] text-brand-orange">PENCAPAIAN</p>
+            <h1 class="mt-1 font-display text-4xl md:text-5xl font-bold text-black">PRESTASI TIM &amp; PEMAIN</h1>
         </div>
-    </nav>
 
-    <div class="container my-5">
-        <h1 class="page-title">Prestasi</h1>
-        
-        <div class="row">
+        <div class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
             @forelse($prestasi as $p)
-                <div class="col-md-4 mb-4">
-                    <div class="card">
-                        <div class="card-body text-center">
-                            <i class="fas fa-trophy fa-3x text-warning mb-3"></i>
-                            <h5>{{ $p->nama_prestasi }}</h5>
-                            <p class="text-muted mb-2">
-                                {{ $p->siswa ? $p->siswa->nama : 'Tim Mampang 3 FC' }}
-                            </p>
-                            <span class="badge badge-warning mb-2">{{ ucfirst($p->tingkat) }}</span>
-                            <p class="text-muted small mb-0">{{ $p->tanggal->format('d M Y') }}</p>
-                            @if($p->penyelenggara)
-                                <p class="text-muted small">{{ $p->penyelenggara }}</p>
-                            @endif
-                        </div>
+                <div class="flex flex-col items-center rounded-2xl bg-white p-8 text-center shadow-sm transition hover:-translate-y-1 hover:shadow-md">
+                    <div class="flex h-16 w-16 items-center justify-center rounded-2xl bg-brand-orange/15 text-brand-orange">
+                        <svg class="h-8 w-8" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M19 5h-2V3H7v2H5c-1.1 0-2 .9-2 2v1c0 2.55 1.92 4.63 4.39 4.94.63 1.5 1.98 2.63 3.61 2.96V19H7v2h10v-2h-4v-3.1c1.63-.33 2.98-1.46 3.61-2.96C19.08 12.63 21 10.55 21 8V7c0-1.1-.9-2-2-2zM5 8V7h2v3.82C5.84 10.4 5 9.3 5 8zm14 0c0 1.3-.84 2.4-2 2.82V7h2v1z"/>
+                        </svg>
+                    </div>
+
+                    <h2 class="mt-5 font-display text-2xl font-bold text-black">{{ $p->nama_prestasi }}</h2>
+                    <p class="mt-1 text-sm font-semibold text-[#6e6e6e]">
+                        {{ $p->siswa ? $p->siswa->nama : 'Tim Mampang 3 FC' }}
+                    </p>
+
+                    <span class="mt-4 inline-block rounded-md bg-brand-dark px-3 py-1 text-xs font-bold uppercase tracking-wider text-brand-orange">
+                        {{ ucfirst($p->tingkat) }}
+                    </span>
+
+                    <div class="mt-4 text-xs font-semibold text-gray-400">
+                        <p>{{ $p->tanggal->format('d M Y') }}</p>
+                        @if($p->penyelenggara)
+                            <p class="mt-1">{{ $p->penyelenggara }}</p>
+                        @endif
                     </div>
                 </div>
             @empty
-                <div class="col-12">
-                    <p class="text-muted text-center">Belum ada prestasi.</p>
+                <div class="col-span-full rounded-2xl bg-white p-12 text-center shadow-sm">
+                    <p class="text-sm font-semibold text-[#6e6e6e]">Belum ada prestasi yang tercatat.</p>
                 </div>
             @endforelse
         </div>
     </div>
-
-    <footer class="bg-dark text-white py-4 mt-5">
-        <div class="container text-center">
-            <p class="mb-0">&copy; {{ date('Y') }} Mampang 3 FC - Ekskul Sepak Bola SDN Mampang 3</p>
-        </div>
-    </footer>
 @endsection

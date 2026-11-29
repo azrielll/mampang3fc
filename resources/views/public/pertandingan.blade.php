@@ -1,85 +1,71 @@
-@extends('layouts.app')
+@extends('layouts.public')
 
 @section('title', 'Pertandingan - Mampang 3 FC')
 
 @section('content')
-    <nav class="navbar navbar-expand-lg navbar-public">
-        <div class="container">
-            <a class="navbar-brand" href="{{ route('home') }}">MAMPANG 3 FC</a>
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
-                <span class="navbar-toggler-icon"></span>
-            </button>
-            <div class="collapse navbar-collapse" id="navbarNav">
-                <ul class="navbar-nav ms-auto">
-                    <li class="nav-item"><a class="nav-link" href="{{ route('home') }}">Beranda</a></li>
-                    <li class="nav-item"><a class="nav-link" href="{{ route('public.jadwal') }}">Jadwal</a></li>
-                    <li class="nav-item"><a class="nav-link active" href="{{ route('public.pertandingan') }}">Pertandingan</a></li>
-                    <li class="nav-item"><a class="nav-link" href="{{ route('public.berita') }}">Berita</a></li>
-                    <li class="nav-item"><a class="nav-link" href="{{ route('public.prestasi') }}">Prestasi</a></li>
-                    <li class="nav-item"><a class="btn btn-login ms-2" href="{{ route('login') }}">Masuk</a></li>
-                </ul>
-            </div>
+    <div class="mx-auto max-w-[1140px] px-6 py-12">
+        <div class="mb-10">
+            <p class="text-[10px] font-bold uppercase tracking-[2.16px] text-brand-orange">MATCH CENTER</p>
+            <h1 class="mt-1 font-display text-4xl md:text-5xl font-bold text-black">PERTANDINGAN</h1>
         </div>
-    </nav>
 
-    <div class="container my-5">
-        <h1 class="page-title">Pertandingan</h1>
-        
-        <div class="card">
-            <div class="card-body">
-                @if($pertandingan->count() > 0)
-                    <div class="table-responsive">
-                        <table class="table">
-                            <thead>
-                                <tr>
-                                    <th>Tanggal</th>
-                                    <th>Lawan</th>
-                                    <th>Skor</th>
-                                    <th>Lokasi</th>
-                                    <th>Jenis</th>
-                                    <th>Status</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                @foreach($pertandingan as $p)
-                                    <tr>
-                                        <td>{{ $p->tanggal->format('d M Y') }}</td>
-                                        <td>vs {{ $p->lawan }}</td>
-                                        <td>
-                                            @if($p->status === 'selesai')
-                                                <strong>{{ $p->skor_mampang3 }} - {{ $p->skor_lawan }}</strong>
-                                            @else
-                                                -
-                                            @endif
-                                        </td>
-                                        <td>{{ $p->lokasi }}</td>
-                                        <td>
-                                            <span class="badge badge-light">{{ ucfirst($p->jenis) }}</span>
-                                        </td>
-                                        <td>
-                                            <span class="badge badge-{{ 
-                                                $p->status === 'selesai' ? 'success' : 
-                                                ($p->status === 'berlangsung' ? 'warning' : 
-                                                ($p->status === 'dibatalkan' ? 'danger' : 'info')) 
-                                            }}">
-                                                {{ ucfirst($p->status) }}
+        <div class="overflow-hidden rounded-2xl bg-white shadow-sm">
+            @if($pertandingan->count() > 0)
+                <div class="overflow-x-auto">
+                    <table class="w-full min-w-[680px] border-collapse text-left text-sm">
+                        <thead>
+                            <tr class="bg-brand-dark font-display text-xs font-bold uppercase tracking-wider text-white">
+                                <th class="px-6 py-4">Tanggal</th>
+                                <th class="px-6 py-4">Lawan</th>
+                                <th class="px-6 py-4">Skor</th>
+                                <th class="px-6 py-4">Lokasi</th>
+                                <th class="px-6 py-4">Jenis</th>
+                                <th class="px-6 py-4">Status</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-gray-100">
+                            @foreach($pertandingan as $p)
+                                <tr class="transition hover:bg-gray-50">
+                                    <td class="px-6 py-4 font-bold text-black">{{ $p->tanggal->format('d M Y') }}</td>
+                                    <td class="px-6 py-4 font-bold text-gray-900">vs {{ $p->lawan }}</td>
+                                    <td class="px-6 py-4">
+                                        @if($p->status === 'selesai')
+                                            <span class="rounded-md bg-brand-dark px-2.5 py-1 font-display text-base font-bold text-brand-orange">
+                                                {{ $p->skor_mampang3 }} - {{ $p->skor_lawan }}
                                             </span>
-                                        </td>
-                                    </tr>
-                                @endforeach
-                            </tbody>
-                        </table>
-                    </div>
-                @else
-                    <p class="text-muted text-center">Tidak ada pertandingan.</p>
-                @endif
-            </div>
+                                        @else
+                                            <span class="text-gray-400">-</span>
+                                        @endif
+                                    </td>
+                                    <td class="px-6 py-4 text-[#6e6e6e]">{{ $p->lokasi }}</td>
+                                    <td class="px-6 py-4">
+                                        <span class="rounded-md bg-gray-100 px-2.5 py-1 text-xs font-bold text-gray-700">
+                                            {{ ucfirst($p->jenis) }}
+                                        </span>
+                                    </td>
+                                    <td class="px-6 py-4">
+                                        @php
+                                            $statusClass = match($p->status) {
+                                                'selesai' => 'bg-emerald-100 text-emerald-800',
+                                                'berlangsung' => 'bg-amber-100 text-amber-800',
+                                                'dibatalkan' => 'bg-rose-100 text-rose-800',
+                                                default => 'bg-sky-100 text-sky-800',
+                                            };
+                                        @endphp
+                                        <span class="rounded-md px-2.5 py-1 text-xs font-bold {{ $statusClass }}">
+                                            {{ ucfirst($p->status) }}
+                                        </span>
+                                    </td>
+                                </tr>
+                            @endforeach
+                        </tbody>
+                    </table>
+                </div>
+            @else
+                <div class="p-12 text-center">
+                    <p class="text-sm font-semibold text-[#6e6e6e]">Tidak ada pertandingan.</p>
+                </div>
+            @endif
         </div>
     </div>
-
-    <footer class="bg-dark text-white py-4 mt-5">
-        <div class="container text-center">
-            <p class="mb-0">&copy; {{ date('Y') }} Mampang 3 FC - Ekskul Sepak Bola SDN Mampang 3</p>
-        </div>
-    </footer>
 @endsection

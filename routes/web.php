@@ -26,10 +26,13 @@ Route::prefix('admin')->name('admin.')->middleware('role:admin')->group(function
     Route::get('/presensi', [App\Http\Controllers\Admin\PresensiController::class, 'index'])->name('presensi.index');
     Route::get('/presensi/{jadwal}', [App\Http\Controllers\Admin\PresensiController::class, 'show'])->name('presensi.show');
     Route::post('/presensi/{jadwal}', [App\Http\Controllers\Admin\PresensiController::class, 'store'])->name('presensi.store');
+    Route::get('/penilaian/create', [App\Http\Controllers\Admin\PenilaianController::class, 'create'])->name('penilaian.create');
+    Route::post('/penilaian', [App\Http\Controllers\Admin\PenilaianController::class, 'store'])->name('penilaian.store');
     Route::resource('informasi', App\Http\Controllers\Admin\InformasiController::class);
     Route::resource('prestasi', App\Http\Controllers\Admin\PrestasiController::class);
     Route::resource('pertandingan', App\Http\Controllers\Admin\PertandinganController::class);
     Route::resource('riwayat-gol', App\Http\Controllers\Admin\RiwayatGolController::class);
+    Route::get('/akses', [App\Http\Controllers\Admin\AksesController::class, 'index'])->name('akses.index');
 });
 
 // Pelatih Routes

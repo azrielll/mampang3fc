@@ -68,7 +68,7 @@ class SiswaController extends Controller
 
     public function show(Siswa $siswa)
     {
-        $siswa->load('kelompokUsia', 'orangTua', 'presensi', 'penilaian', 'prestasi');
+        $siswa->load('kelompokUsia', 'orangTua', 'presensi', 'penilaian', 'riwayatGol');
         return view('admin.siswa.show', compact('siswa'));
     }
 

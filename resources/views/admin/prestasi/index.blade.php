@@ -1,49 +1,80 @@
 @extends('layouts.admin')
 
 @section('title', 'Prestasi')
-@section('page-title', 'Prestasi')
+@section('page-title', 'PRESTASI')
 
 @section('content')
-    <div class="table-container">
-        <div class="table-header">
-            <h5 class="mb-0">Daftar Prestasi</h5>
-            <a href="{{ route('admin.prestasi.create') }}" class="btn btn-primary">
-                <i class="fas fa-plus"></i> Tambah Prestasi
-            </a>
+    <div class="mb-6 flex flex-col gap-4 px-2 sm:flex-row sm:items-end sm:justify-between">
+        <div>
+            <p class="text-[10px] font-bold uppercase tracking-[2.16px] text-[#f28c28]">
+                {{ now()->locale('id')->translatedFormat('l, d F Y') }}
+            </p>
+            <h2 class="mt-1 font-display text-4xl font-bold leading-tight text-black">
+                Prestasi
+            </h2>
+            <p class="mt-1 text-[13px] font-bold text-[#6e6e6e]">
+                Catat pencapaian tim dan penghargaan individu siswa.
+            </p>
         </div>
 
-        <div class="table-responsive">
-            <table class="table">
-                <thead>
+        <a
+            href="{{ route('admin.prestasi.create') }}"
+            class="inline-flex items-center justify-center gap-2 rounded-[10px] bg-[#f28c28] px-5 py-2.5 font-display text-base font-bold uppercase tracking-wider text-white shadow-sm transition hover:bg-[#d97719]"
+        >
+            <svg class="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
+            </svg>
+            <span>Tambah Prestasi</span>
+        </a>
+    </div>
+
+    <div class="rounded-[15px] bg-white p-6 sm:p-8 shadow-sm">
+        <div class="overflow-x-auto rounded-[12px] border border-gray-200">
+            <table class="w-full border-collapse text-left text-sm">
+                <thead class="bg-[#1c211e] text-white">
                     <tr>
-                        <th>Nama Prestasi</th>
-                        <th>Siswa/Tim</th>
-                        <th>Tingkat</th>
-                        <th>Tanggal</th>
-                        <th>Penyelenggara</th>
-                        <th>Aksi</th>
+                        <th class="px-4 py-3.5 font-display text-sm font-bold uppercase tracking-wider">Nama Prestasi</th>
+                        <th class="px-4 py-3.5 font-display text-sm font-bold uppercase tracking-wider">Siswa/Tim</th>
+                        <th class="px-4 py-3.5 font-display text-sm font-bold uppercase tracking-wider">Tingkat</th>
+                        <th class="px-4 py-3.5 font-display text-sm font-bold uppercase tracking-wider">Tanggal</th>
+                        <th class="px-4 py-3.5 font-display text-sm font-bold uppercase tracking-wider">Penyelenggara</th>
+                        <th class="px-4 py-3.5 font-display text-sm font-bold uppercase tracking-wider text-right">Aksi</th>
                     </tr>
                 </thead>
-                <tbody>
+                <tbody class="divide-y divide-gray-100 bg-white">
                     @forelse($prestasi as $p)
-                        <tr>
-                            <td>{{ $p->nama_prestasi }}</td>
-                            <td>{{ $p->siswa ? $p->siswa->nama : 'Tim' }}</td>
-                            <td>
-                                <span class="badge badge-warning">{{ ucfirst($p->tingkat) }}</span>
+                        <tr class="hover:bg-gray-50/80 transition-colors">
+                            <td class="px-4 py-3.5 font-semibold text-gray-900">{{ $p->nama_prestasi }}</td>
+                            <td class="px-4 py-3.5 text-gray-700">{{ $p->siswa ? $p->siswa->nama : 'Tim' }}</td>
+                            <td class="px-4 py-3.5">
+                                <span class="inline-flex rounded-full bg-amber-100 px-2.5 py-0.5 text-xs font-semibold text-amber-800">
+                                    {{ ucfirst($p->tingkat) }}
+                                </span>
                             </td>
-                            <td>{{ $p->tanggal->format('d M Y') }}</td>
-                            <td>{{ $p->penyelenggara ?? '-' }}</td>
-                            <td>
-                                <div class="table-actions">
-                                    <a href="{{ route('admin.prestasi.edit', $p->id) }}" class="btn btn-sm btn-warning btn-icon" title="Edit">
-                                        <i class="fas fa-edit"></i>
+                            <td class="px-4 py-3.5 text-gray-600">{{ $p->tanggal->format('d M Y') }}</td>
+                            <td class="px-4 py-3.5 text-gray-600">{{ $p->penyelenggara ?? '-' }}</td>
+                            <td class="px-4 py-3.5">
+                                <div class="flex items-center justify-end gap-1.5">
+                                    <a
+                                        href="{{ route('admin.prestasi.edit', $p->id) }}"
+                                        title="Edit"
+                                        class="rounded-lg bg-amber-50 p-2 text-amber-700 transition hover:bg-[#f28c28] hover:text-white"
+                                    >
+                                        <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/>
+                                        </svg>
                                     </a>
-                                    <form method="POST" action="{{ route('admin.prestasi.destroy', $p->id) }}" style="display: inline;" onsubmit="return confirm('Yakin hapus prestasi?');">
+                                    <form method="POST" action="{{ route('admin.prestasi.destroy', $p->id) }}" onsubmit="return confirm('Yakin hapus prestasi?');">
                                         @csrf
                                         @method('DELETE')
-                                        <button type="submit" class="btn btn-sm btn-danger btn-icon" title="Hapus">
-                                            <i class="fas fa-trash"></i>
+                                        <button
+                                            type="submit"
+                                            title="Hapus"
+                                            class="rounded-lg bg-rose-50 p-2 text-rose-600 transition hover:bg-rose-600 hover:text-white cursor-pointer"
+                                        >
+                                            <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/>
+                                            </svg>
                                         </button>
                                     </form>
                                 </div>
@@ -51,15 +82,19 @@
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="6" class="text-center text-muted">Tidak ada prestasi.</td>
+                            <td colspan="6" class="px-4 py-10 text-center text-sm text-gray-500">
+                                Tidak ada prestasi.
+                            </td>
                         </tr>
                     @endforelse
                 </tbody>
             </table>
         </div>
 
-        <div class="p-3">
-            {{ $prestasi->links() }}
-        </div>
+        @if($prestasi->hasPages())
+            <div class="mt-5">
+                {{ $prestasi->links() }}
+            </div>
+        @endif
     </div>
 @endsection

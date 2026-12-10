@@ -5,14 +5,24 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\Prestasi;
 use App\Models\Siswa;
-use App\Models\User;
 use Illuminate\Http\Request;
 
 class PrestasiController extends Controller
 {
-    public function index()
+    public function index(Request $request)
     {
-        $prestasi = Prestasi::with(['siswa', 'creator'])->orderBy('tanggal', 'desc')->paginate(15);
+        $prestasi = Prestasi::with(['siswa', 'creator'])
+            ->when($request->search, function ($query, $search) {
+                $query->where(function ($q) use ($search) {
+                    $q->where('nama_prestasi', 'like', "%{$search}%")
+                      ->orWhere('penyelenggara', 'like', "%{$search}%")
+                      ->orWhereHas('siswa', fn($sq) => $sq->where('nama', 'like', "%{$search}%"));
+                });
+            })
+            ->when($request->tingkat, fn($query, $tingkat) => $query->where('tingkat', $tingkat))
+            ->orderBy('tanggal', 'desc')
+            ->paginate(15);
+
         return view('admin.prestasi.index', compact('prestasi'));
     }
 

@@ -78,7 +78,9 @@ class PublicController extends Controller
 
     public function profilSiswa($id)
     {
-        $siswa = Siswa::with('kelompokUsia', 'riwayatGol', 'prestasi', 'penilaian')->findOrFail($id);
+        $siswa = Siswa::where('status', 'aktif')
+            ->with('kelompokUsia', 'riwayatGol', 'prestasi', 'penilaian')
+            ->findOrFail($id);
         return view('public.profil-siswa', compact('siswa'));
     }
 

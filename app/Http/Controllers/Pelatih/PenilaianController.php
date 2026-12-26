@@ -7,6 +7,7 @@ use App\Models\Penilaian;
 use App\Models\Pelatih;
 use App\Models\Siswa;
 use Illuminate\Http\Request;
+use Illuminate\Validation\Rule;
 
 class PenilaianController extends Controller
 {
@@ -31,8 +32,13 @@ class PenilaianController extends Controller
 
     public function store(Request $request)
     {
+        $pelatih = auth()->user()->pelatih;
+
         $validated = $request->validate([
-            'siswa_id' => 'required|exists:siswa,id',
+            'siswa_id' => [
+                'required',
+                Rule::exists('siswa', 'id')->where('kelompok_usia_id', $pelatih->kelompok_usia_id),
+            ],
             'tanggal' => 'required|date',
             'passing' => 'required|integer|min:1|max:5',
             'dribbling' => 'required|integer|min:1|max:5',
@@ -41,7 +47,6 @@ class PenilaianController extends Controller
             'keterangan' => 'nullable',
         ]);
 
-        $pelatih = auth()->user()->pelatih;
         $validated['pelatih_id'] = $pelatih->id;
 
         Penilaian::create($validated);
@@ -51,7 +56,10 @@ class PenilaianController extends Controller
 
     public function show($id)
     {
-        $penilaian = Penilaian::with(['siswa', 'pelatih.user'])->findOrFail($id);
+        $pelatih = auth()->user()->pelatih;
+        $penilaian = Penilaian::with(['siswa', 'pelatih.user'])
+            ->where('pelatih_id', $pelatih->id)
+            ->findOrFail($id);
         return view('pelatih.penilaian.show', compact('penilaian'));
     }
 }

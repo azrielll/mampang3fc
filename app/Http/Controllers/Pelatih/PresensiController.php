@@ -46,9 +46,18 @@ class PresensiController extends Controller
             'presensi.*' => 'required|in:hadir,izin,sakit,alpa',
         ]);
 
+        $validSiswaIds = Siswa::where('kelompok_usia_id', $jadwal->kelompok_usia_id)
+            ->where('status', 'aktif')
+            ->pluck('id')
+            ->all();
+
         foreach ($validated['presensi'] as $siswaId => $status) {
+            if (!in_array((int) $siswaId, $validSiswaIds, true)) {
+                abort(403, 'Siswa tidak terdaftar pada kelompok usia jadwal ini.');
+            }
+
             Presensi::updateOrCreate(
-                ['siswa_id' => $siswaId, 'jadwal_latihan_id' => $jadwal->id],
+                ['siswa_id' => (int) $siswaId, 'jadwal_latihan_id' => $jadwal->id],
                 ['status' => $status, 'created_by' => auth()->id()]
             );
         }

@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\Prestasi;
 use App\Models\Siswa;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
 
 class PrestasiController extends Controller
 {
@@ -41,7 +42,7 @@ class PrestasiController extends Controller
             'tanggal' => 'required|date',
             'penyelenggara' => 'nullable',
             'keterangan' => 'nullable',
-            'foto' => 'nullable|image|max:2048',
+            'foto' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
         ]);
 
         if ($request->hasFile('foto')) {
@@ -76,10 +77,13 @@ class PrestasiController extends Controller
             'tanggal' => 'required|date',
             'penyelenggara' => 'nullable',
             'keterangan' => 'nullable',
-            'foto' => 'nullable|image|max:2048',
+            'foto' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
         ]);
 
         if ($request->hasFile('foto')) {
+            if ($prestasi->foto) {
+                Storage::disk('public')->delete($prestasi->foto);
+            }
             $validated['foto'] = $request->file('foto')->store('prestasi', 'public');
         }
 
@@ -90,6 +94,9 @@ class PrestasiController extends Controller
 
     public function destroy(Prestasi $prestasi)
     {
+        if ($prestasi->foto) {
+            Storage::disk('public')->delete($prestasi->foto);
+        }
         $prestasi->delete();
         return redirect()->route('admin.prestasi.index')->with('success', 'Prestasi berhasil dihapus.');
     }

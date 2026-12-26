@@ -2,6 +2,8 @@
 
 namespace Database\Seeders;
 
+use App\Models\KelompokUsia;
+use App\Models\Pelatih;
 use App\Models\User;
 use Illuminate\Database\Seeder;
 
@@ -13,31 +15,34 @@ class UserSeeder extends Seeder
         User::create([
             'name' => 'Admin Mampang 3 FC',
             'email' => 'admin@mampang3fc.sch.id',
-            'password' => bcrypt('password'),
+            'password' => bcrypt(env('SEED_ADMIN_PASSWORD', 'password')),
             'role' => 'admin',
-            'phone' => '081234567890',
+            'phone' => '085781438212',
             'is_active' => true,
+            'must_change_password' => true,
         ]);
 
         // Pelatih
-        User::create([
+        $userPelatih = User::create([
             'name' => 'Pelatih Andi',
             'email' => 'pelatih1@mampang3fc.sch.id',
-            'password' => bcrypt('password'),
+            'password' => bcrypt(env('SEED_PELATIH_PASSWORD', 'password')),
             'role' => 'pelatih',
             'phone' => '081234567891',
             'is_active' => true,
+            'must_change_password' => true,
         ]);
 
-        // Orang Tua (3 akun)
-        for ($i = 1; $i <= 3; $i++) {
-            User::create([
-                'name' => "Orang Tua $i",
-                'email' => "orangtua$i@example.com",
-                'password' => bcrypt('password'),
-                'role' => 'orang_tua',
-                'phone' => '08123456789' . $i,
-                'is_active' => true,
+        // Buat data pelatih (relasi)
+        $kelompokUsia = KelompokUsia::first();
+        
+        if ($kelompokUsia) {
+            Pelatih::create([
+                'user_id' => $userPelatih->id,
+                'kelompok_usia_id' => $kelompokUsia->id,
+                'posisi' => 'Pelatih Kepala',
+                'lisensi' => 'Lisensi C',
+                'tahun_mulai' => 2023,
             ]);
         }
     }

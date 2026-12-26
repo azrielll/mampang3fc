@@ -96,8 +96,8 @@
                         <input type="checkbox" id="remember" name="remember" class="h-3.5 w-3.5 rounded border-gray-300 text-brand-orange focus:ring-brand-orange">
                         <span>Ingat saya</span>
                     </label>
-                    <a href="https://wa.me/6281234567890?text=Halo%20Admin%2C%20saya%20lupa%20password%20akun%20Mampang%203%20FC." target="_blank" class="font-semibold text-[#0095ff] hover:underline">
-                        Lupa Password?
+                    <a href="https://wa.me/6285781438212?text=Halo%20Admin%2C%20saya%20lupa%20password%20akun%20Mampang%203%20FC." target="_blank" class="font-semibold text-[#0095ff] hover:underline">
+                        Lupa Password? Hubungi Admin
                     </a>
                 </div>
 
@@ -116,7 +116,7 @@
     {{-- Dark Footer --}}
     <footer class="bg-brand-dark py-6 text-white">
         <div class="mx-auto flex max-w-[1280px] flex-col items-center justify-between gap-4 px-6 sm:flex-row">
-            <a href="https://wa.me/6281234567890" target="_blank" class="font-display text-2xl font-bold tracking-wide underline decoration-brand-orange underline-offset-4 hover:text-brand-orange">
+            <a href="https://wa.me/6285781438212" target="_blank" class="font-display text-2xl font-bold tracking-wide underline decoration-brand-orange underline-offset-4 hover:text-brand-orange">
                 BUTUH BANTUAN?
             </a>
             <p class="text-xs font-bold text-[#6e6e6e]">

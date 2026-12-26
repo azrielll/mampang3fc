@@ -1,0 +1,196 @@
+// Dashboard Pelatih Components
+.dashboard-hero {
+  background: linear-gradient(125deg, #1c211e 0%, #2d2d2d 65%, #3a2a1a 100%);
+  color: $white;
+  border-radius: $card-border-radius;
+  padding: 1.75rem 2rem;
+  margin-bottom: 1.5rem;
+  position: relative;
+  overflow: hidden;
+  border-left: 5px solid $primary;
+  box-shadow: $box-shadow;
+
+  &::after {
+    content: '';
+    position: absolute;
+    right: -40px;
+    top: -40px;
+    width: 220px;
+    height: 220px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba($primary, 0.25) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero-date {
+    font-size: $font-size-xs;
+    font-weight: $font-weight-bold;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: $primary;
+  }
+
+  h2 {
+    font-family: $font-family-heading;
+    font-size: 2.1rem;
+    font-weight: $font-weight-bold;
+    letter-spacing: 0.5px;
+    margin: 0.35rem 0 0.25rem;
+  }
+
+  .hero-subtitle {
+    font-size: $font-size-sm;
+    color: rgba($white, 0.75);
+    margin: 0;
+  }
+
+  .hero-badge {
+    position: relative;
+    z-index: 1;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: rgba($primary, 0.16);
+    border: 1px solid rgba($primary, 0.55);
+    color: $primary;
+    border-radius: $border-radius-lg;
+    padding: 0.5rem 1rem;
+    font-size: $font-size-sm;
+    font-weight: $font-weight-semibold;
+    white-space: nowrap;
+  }
+}
+
+.quick-actions {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+
+  .quick-action {
+    background: $white;
+    border-radius: $card-border-radius;
+    box-shadow: $box-shadow;
+    padding: 1rem 1.25rem;
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    text-decoration: none;
+    color: $secondary;
+    transition: $transition-fast;
+    border: 1px solid transparent;
+
+    &:hover {
+      transform: translateY(-2px);
+      box-shadow: $box-shadow-lg;
+      border-color: $primary;
+      color: $secondary;
+      text-decoration: none;
+    }
+
+    .quick-icon {
+      width: 44px;
+      height: 44px;
+      flex-shrink: 0;
+      border-radius: $border-radius-lg;
+      background: rgba($primary, 0.15);
+      color: $primary;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.15rem;
+    }
+
+    .quick-label {
+      font-size: $font-size-sm;
+      font-weight: $font-weight-semibold;
+      line-height: 1.2;
+    }
+  }
+}
+
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+
+  @media (min-width: 992px) {
+    grid-template-columns: 1.35fr 1fr;
+  }
+}
+
+.section-heading {
+  font-family: $font-family-heading;
+  font-size: 1.3rem;
+  font-weight: $font-weight-bold;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  color: $secondary;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+
+  i {
+    color: $primary;
+  }
+}
+
+.status-pill {
+  display: inline-block;
+  padding: 0.25rem 0.7rem;
+  border-radius: 999px;
+  font-size: $font-size-xs;
+  font-weight: $font-weight-semibold;
+  text-transform: capitalize;
+
+  &.terjadwal { background: #c6d5f5; color: #1a3a7a; }
+  &.berlangsung { background: #fff3a1; color: #7a5b00; }
+  &.selesai { background: #c8ffcc; color: #156d15; }
+  &.dibatalkan { background: #ffc8c9; color: #8a1c1c; }
+}
+
+.stat-card {
+  .stat-icon {
+    &.warning { background: $warning; color: $secondary; }
+    &.purple { background: #7c5cff; }
+  }
+}
+
+.empty-state {
+  padding: 2rem 1rem;
+  text-align: center;
+  color: $text-secondary;
+  font-size: $font-size-sm;
+
+  i {
+    display: block;
+    font-size: 2rem;
+    color: rgba($text-secondary, 0.4);
+    margin-bottom: 0.75rem;
+  }
+}
+
+.profile-info {
+  .profile-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 0.6rem 0;
+    border-bottom: 1px solid $border-color;
+    font-size: $font-size-sm;
+
+    &:last-child {
+      border-bottom: none;
+    }
+
+    .profile-key {
+      color: $text-secondary;
+      font-weight: $font-weight-semibold;
+    }
+
+    .profile-val {
+      color: $secondary;
+      font-weight: $font-weight-bold;
+    }
+  }
+}

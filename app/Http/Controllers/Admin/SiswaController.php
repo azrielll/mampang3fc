@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\KelompokUsia;
 use App\Models\Siswa;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
 
 class SiswaController extends Controller
 {
@@ -53,7 +54,7 @@ class SiswaController extends Controller
             'posisi' => 'nullable',
             'tinggi_badan' => 'nullable|numeric',
             'berat_badan' => 'nullable|numeric',
-            'foto' => 'nullable|image|max:2048',
+            'foto' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
             'status' => 'required|in:aktif,tidak_aktif',
         ]);
 
@@ -93,11 +94,14 @@ class SiswaController extends Controller
             'posisi' => 'nullable',
             'tinggi_badan' => 'nullable|numeric',
             'berat_badan' => 'nullable|numeric',
-            'foto' => 'nullable|image|max:2048',
+            'foto' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
             'status' => 'required|in:aktif,tidak_aktif',
         ]);
 
         if ($request->hasFile('foto')) {
+            if ($siswa->foto) {
+                Storage::disk('public')->delete($siswa->foto);
+            }
             $validated['foto'] = $request->file('foto')->store('siswa', 'public');
         }
 
@@ -108,6 +112,9 @@ class SiswaController extends Controller
 
     public function destroy(Siswa $siswa)
     {
+        if ($siswa->foto) {
+            Storage::disk('public')->delete($siswa->foto);
+        }
         $siswa->delete();
         return redirect()->route('admin.siswa.index')->with('success', 'Data siswa berhasil dihapus.');
     }

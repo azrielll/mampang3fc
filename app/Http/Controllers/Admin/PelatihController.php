@@ -7,6 +7,8 @@ use App\Models\KelompokUsia;
 use App\Models\Pelatih;
 use App\Models\User;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Validation\Rules\Password;
 
 class PelatihController extends Controller
 {
@@ -27,28 +29,31 @@ class PelatihController extends Controller
         $validated = $request->validate([
             'name' => 'required',
             'email' => 'required|email|unique:users',
-            'password' => 'required|min:6',
+            'password' => ['required', Password::min(8)->letters()->numbers()],
             'kelompok_usia_id' => 'required|exists:kelompok_usia,id',
             'posisi' => 'required',
             'lisensi' => 'nullable',
             'tahun_mulai' => 'nullable|integer',
         ]);
 
-        $user = User::create([
-            'name' => $validated['name'],
-            'email' => $validated['email'],
-            'password' => bcrypt($validated['password']),
-            'role' => 'pelatih',
-            'is_active' => true,
-        ]);
+        DB::transaction(function () use ($validated) {
+            $user = User::create([
+                'name' => $validated['name'],
+                'email' => $validated['email'],
+                'password' => bcrypt($validated['password']),
+                'role' => 'pelatih',
+                'is_active' => true,
+                'must_change_password' => true,
+            ]);
 
-        Pelatih::create([
-            'user_id' => $user->id,
-            'kelompok_usia_id' => $validated['kelompok_usia_id'],
-            'posisi' => $validated['posisi'],
-            'lisensi' => $validated['lisensi'],
-            'tahun_mulai' => $validated['tahun_mulai'],
-        ]);
+            Pelatih::create([
+                'user_id' => $user->id,
+                'kelompok_usia_id' => $validated['kelompok_usia_id'],
+                'posisi' => $validated['posisi'],
+                'lisensi' => $validated['lisensi'],
+                'tahun_mulai' => $validated['tahun_mulai'],
+            ]);
+        });
 
         return redirect()->route('admin.pelatih.index')->with('success', 'Data pelatih berhasil ditambahkan.');
     }
@@ -76,13 +81,21 @@ class PelatihController extends Controller
             'lisensi' => 'nullable',
             'tahun_mulai' => 'nullable|integer',
             'is_active' => 'required|boolean',
+            'password' => ['nullable', 'string', Password::min(8)->letters()->numbers()],
         ]);
 
-        $pelatih->user->update([
-            'name' => $validated['name'],
-            'email' => $validated['email'],
-            'is_active' => $validated['is_active'],
-        ]);
+        $pelatih->user->name = $validated['name'];
+        $pelatih->user->email = $validated['email'];
+        $pelatih->user->is_active = $validated['is_active'];
+
+        if (!empty($validated['password'])) {
+            $pelatih->user->password = $validated['password'];
+            $pelatih->user->failed_login_attempts = 0;
+            $pelatih->user->locked_until = null;
+            $pelatih->user->must_change_password = true;
+        }
+
+        $pelatih->user->save();
 
         $pelatih->update([
             'kelompok_usia_id' => $validated['kelompok_usia_id'],
@@ -91,7 +104,12 @@ class PelatihController extends Controller
             'tahun_mulai' => $validated['tahun_mulai'],
         ]);
 
-        return redirect()->route('admin.pelatih.index')->with('success', 'Data pelatih berhasil diperbarui.');
+        $message = 'Data pelatih berhasil diperbarui.';
+        if (!empty($validated['password'])) {
+            $message .= ' Password pelatih telah direset.';
+        }
+
+        return redirect()->route('admin.pelatih.index')->with('success', $message);
     }
 
     public function destroy(Pelatih $pelatih)

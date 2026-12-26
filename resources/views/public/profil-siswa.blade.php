@@ -69,7 +69,7 @@
                         </div>
 
                         @php
-                            $latestNote = $siswa->penilaian->sortByDesc('created_at')->first()?->catatan;
+                            $latestNote = $siswa->penilaian->sortByDesc('created_at')->first()?->keterangan;
                         @endphp
                         <div class="mt-3 flex items-start gap-3 rounded-xl bg-[#fff3a1] p-3.5 text-xs font-semibold leading-relaxed text-black/85">
                             <svg class="h-6 w-6 shrink-0 text-black/70" fill="none" stroke="currentColor" viewBox="0 0 24 24">

@@ -62,4 +62,9 @@ class Siswa extends Model
     {
         return $this->hasMany(RiwayatGol::class);
     }
+
+    public function prestasi(): HasMany
+    {
+        return $this->hasMany(Prestasi::class);
+    }
 }

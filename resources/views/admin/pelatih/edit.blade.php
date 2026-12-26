@@ -71,6 +71,16 @@
                             <option value="0" {{ !old('is_active', $pelatih->user->is_active) ? 'selected' : '' }}>Nonaktif</option>
                         </select>
                     </div>
+
+                    <div>
+                        <label for="password" class="block text-[12px] font-bold text-[#1c211e]">
+                            Password Baru
+                        </label>
+                        <input type="password" id="password" name="password" autocomplete="new-password"
+                               placeholder="Kosongkan jika tidak ganti"
+                               class="mt-2 w-full rounded-[8px] border border-[#d9d9d9] bg-white px-3.5 py-2.5 text-sm text-[#1c211e] focus:border-[#f28c28] focus:outline-none">
+                        <p class="mt-1 text-[11px] text-[#6e6e6e]">Minimal 8 karakter. Isi hanya jika ingin reset password pelatih.</p>
+                    </div>
                 </div>
             </div>
 

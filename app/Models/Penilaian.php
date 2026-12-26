@@ -17,6 +17,7 @@ class Penilaian extends Model
         'dribbling',
         'shooting',
         'ball_control',
+        'defending',
         'keterangan',
     ];
 

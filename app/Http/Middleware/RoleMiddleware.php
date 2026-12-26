@@ -4,6 +4,7 @@ namespace App\Http\Middleware;
 
 use Closure;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 use Symfony\Component\HttpFoundation\Response;
 
 class RoleMiddleware
@@ -12,6 +13,16 @@ class RoleMiddleware
     {
         if (!auth()->check()) {
             return redirect()->route('login');
+        }
+
+        if (!auth()->user()->is_active) {
+            Auth::logout();
+            $request->session()->invalidate();
+            $request->session()->regenerateToken();
+
+            return redirect()->route('login')->withErrors([
+                'email' => 'Akun Anda tidak aktif. Silakan hubungi administrator.',
+            ]);
         }
 
         if (!in_array(auth()->user()->role, $roles)) {

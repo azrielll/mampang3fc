@@ -3,7 +3,7 @@
     "private": true,
     "type": "module",
     "scripts": {
-        "build": "vite build",
+        "build": "vite build && node scripts/copy-webfonts.mjs",
         "dev": "vite"
     },
     "devDependencies": {
@@ -21,7 +21,6 @@
         "@popperjs/core": "^2.11.8",
         "alpinejs": "^3.17.5",
         "bootstrap": "^5.3.9",
-        "chart.js": "^4.6.2",
         "sass": "^1.108.2"
     }
 }

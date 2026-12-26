@@ -34,7 +34,13 @@ class PenilaianController extends Controller
         ]);
 
         if (empty($validated['pelatih_id'])) {
-            $validated['pelatih_id'] = Pelatih::first()?->id;
+            $defaultPelatih = Pelatih::first()?->id;
+            if (! $defaultPelatih) {
+                return back()->withErrors([
+                    'pelatih_id' => 'Belum ada data pelatih. Tambahkan pelatih terlebih dahulu sebelum menilai siswa.',
+                ])->withInput();
+            }
+            $validated['pelatih_id'] = $defaultPelatih;
         }
 
         Penilaian::create($validated);

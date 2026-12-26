@@ -19,7 +19,7 @@
                 <i class="fas fa-chevron-down dropdown-icon"></i>
             </div>
             <ul class="dropdown-menu dropdown-menu-end">
-                <li><a class="dropdown-item" href="#"><i class="fas fa-user"></i> Profil</a></li>
+                <li><a class="dropdown-item" href="{{ route('pelatih.password.edit') }}"><i class="fas fa-key"></i> Ganti Password</a></li>
                 <li><hr class="dropdown-divider"></li>
                 <li>
                     <form method="POST" action="{{ route('logout') }}">

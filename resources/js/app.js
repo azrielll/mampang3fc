@@ -1,7 +1,4 @@
 import 'bootstrap';
-import Chart from 'chart.js/auto';
-
-window.Chart = Chart;
 
 document.addEventListener('DOMContentLoaded', function() {
     const sidebarToggle = document.getElementById('sidebarToggle');

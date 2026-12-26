@@ -50,8 +50,8 @@ class PelatihController extends Controller
                 'user_id' => $user->id,
                 'kelompok_usia_id' => $validated['kelompok_usia_id'],
                 'posisi' => $validated['posisi'],
-                'lisensi' => $validated['lisensi'],
-                'tahun_mulai' => $validated['tahun_mulai'],
+                'lisensi' => $validated['lisensi'] ?? null,
+                'tahun_mulai' => $validated['tahun_mulai'] ?? null,
             ]);
         });
 
@@ -100,8 +100,8 @@ class PelatihController extends Controller
         $pelatih->update([
             'kelompok_usia_id' => $validated['kelompok_usia_id'],
             'posisi' => $validated['posisi'],
-            'lisensi' => $validated['lisensi'],
-            'tahun_mulai' => $validated['tahun_mulai'],
+            'lisensi' => $validated['lisensi'] ?? null,
+            'tahun_mulai' => $validated['tahun_mulai'] ?? null,
         ]);
 
         $message = 'Data pelatih berhasil diperbarui.';

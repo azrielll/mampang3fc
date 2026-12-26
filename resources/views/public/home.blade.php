@@ -396,7 +396,7 @@
                 </div>
             </div>
 
-            <a href="https://wa.me/6285781438212?text=Halo%20Admin%20Mampang%203%20FC%2C%20saya%20ingin%20tanya%20informasi%20pendaftaran%20ekskul."
+            <a href="https://wa.me/{{ config('app.admin_wa') }}?text=Halo%20Admin%20Mampang%203%20FC%2C%20saya%20ingin%20tanya%20informasi%20pendaftaran%20ekskul."
                target="_blank"
                rel="noopener noreferrer"
                class="relative z-10 inline-flex h-[42px] shrink-0 items-center gap-2.5 rounded-[10px] bg-brand-orange px-5 text-xs font-bold text-black shadow-md transition hover:brightness-105">

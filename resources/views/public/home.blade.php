@@ -17,10 +17,10 @@
             activeSlide: 0,
             mobileMenu: false,
             slides: [
-                '{{ asset('images/home/hero-1.png') }}',
-                '{{ asset('images/home/doc-3.png') }}',
-                '{{ asset('images/home/doc-4.png') }}',
-                '{{ asset('images/home/doc-7.png') }}'
+                { src: '{{ asset('images/home/hero-1.png') }}', position: 'object-[50%_75%]' },
+                { src: '{{ asset('images/home/program-3.png') }}', position: 'object-[50%_58%]' },
+                { src: '{{ asset('images/home/doc-6.png') }}', position: 'object-[50%_62%]' },
+                { src: '{{ asset('images/home/doc-7.png') }}', position: 'object-[50%_75%]' }
             ],
             init() {
                 setInterval(() => {
@@ -42,7 +42,7 @@
                 x-transition:leave-end="opacity-0"
                 class="absolute inset-0"
             >
-                <img :src="slide" alt="Mampang 3 FC" class="h-full w-full object-cover object-center">
+                <img :src="slide.src" :class="slide.position" alt="Mampang 3 FC" class="h-full w-full object-cover">
             </div>
         </template>
 
@@ -195,7 +195,7 @@
         <div class="mt-12 grid grid-cols-1 gap-8 md:grid-cols-3">
             {{-- Card 1 --}}
             <div class="group relative h-[190px] overflow-hidden rounded-[14px] shadow-md">
-                <img src="{{ asset('images/home/program-1.png') }}" alt="Teknik Dasar" class="h-full w-full object-cover transition duration-500 group-hover:scale-105">
+                <img src="{{ asset('images/home/program-1.png') }}" alt="Teknik Dasar" class="absolute inset-0 h-full w-full object-cover object-[50%_82%] transition duration-500 group-hover:scale-105">
                 <div class="absolute inset-0 bg-black/40"></div>
                 <div class="relative z-10 flex h-full flex-col justify-between p-6">
                     <div class="flex h-10 w-10 items-center justify-center rounded-[5px] border border-brand-orange bg-[#f0c396]">
@@ -212,15 +212,15 @@
 
             {{-- Card 2 --}}
             <div class="group relative h-[190px] overflow-hidden rounded-[14px] shadow-md">
-                <img src="{{ asset('images/home/program-2.png') }}" alt="Perkembangan Terukur" class="h-full w-full object-cover transition duration-500 group-hover:scale-105">
-                <div class="absolute inset-0 bg-white/75"></div>
+                <img src="{{ asset('images/home/program-2.png') }}" alt="Perkembangan Terukur" class="absolute inset-0 h-full w-full object-cover object-[50%_80%] transition duration-500 group-hover:scale-105">
+                <div class="absolute inset-0 bg-black/45"></div>
                 <div class="relative z-10 flex h-full flex-col justify-between p-6">
                     <div class="flex h-10 w-10 items-center justify-center rounded-[5px] border border-brand-orange bg-[#f0c396]">
                         <img src="{{ asset('images/home/icon-graph.svg') }}" alt="" class="h-6 w-6 -rotate-90">
                     </div>
                     <div>
-                        <h3 class="font-display text-[20px] font-bold text-black">Perkembangan Terukur</h3>
-                        <p class="mt-1 text-[11px] font-bold leading-snug text-black/90">
+                        <h3 class="font-display text-[20px] font-bold text-white">Perkembangan Terukur</h3>
+                        <p class="mt-1 text-[11px] font-bold leading-snug text-white/95">
                             Orang tua dapat memantau kehadiran, penilaian skill, dan catatan pelatih secara transparan.
                         </p>
                     </div>
@@ -229,7 +229,7 @@
 
             {{-- Card 3 --}}
             <div class="group relative h-[190px] overflow-hidden rounded-[14px] shadow-md">
-                <img src="{{ asset('images/home/program-3.png') }}" alt="Karakter & Tim" class="h-full w-full object-cover transition duration-500 group-hover:scale-105">
+                <img src="{{ asset('images/home/program-3.png') }}" alt="Karakter & Tim" class="absolute inset-0 h-full w-full object-cover object-[50%_58%] transition duration-500 group-hover:scale-105">
                 <div class="absolute inset-0 bg-black/40"></div>
                 <div class="relative z-10 flex h-full flex-col justify-between p-6">
                     <div class="flex h-10 w-10 items-center justify-center rounded-[5px] border border-brand-orange bg-[#f0c396]">

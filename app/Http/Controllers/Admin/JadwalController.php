@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\JadwalLatihan;
+use App\Models\JadwalRutin;
 use App\Models\KelompokUsia;
 use Illuminate\Http\Request;
 
@@ -12,7 +13,8 @@ class JadwalController extends Controller
     public function index()
     {
         $jadwal = JadwalLatihan::with('kelompokUsia')->orderBy('tanggal', 'desc')->paginate(15);
-        return view('admin.jadwal.index', compact('jadwal'));
+        $jadwalRutin = JadwalRutin::orderBy('urutan')->orderBy('id')->get();
+        return view('admin.jadwal.index', compact('jadwal', 'jadwalRutin'));
     }
 
     public function create()

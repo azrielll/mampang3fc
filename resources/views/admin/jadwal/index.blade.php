@@ -12,8 +12,123 @@
             Jadwal Latihan
         </h2>
         <p class="mt-1 text-[13px] font-bold text-[#6e6e6e]">
-            Atur hari, waktu, lokasi, dan kelompok latihan.
+            Atur jadwal tampil di halaman utama serta sesi latihan untuk presensi.
         </p>
+    </div>
+
+    {{-- Card: Kelola Jadwal Halaman Utama (#jadwal) --}}
+    <div class="mb-6 rounded-[16px] bg-white p-5 sm:p-8 shadow-sm">
+        <div class="mb-4 flex flex-col gap-1 border-b border-gray-200 pb-4">
+            <span class="text-[10px] font-bold uppercase tracking-[2px] text-[#f28c28]">TAMPILAN PUBLIK (#JADWAL)</span>
+            <h3 class="font-display text-2xl font-bold text-black">Jadwal Rutin Halaman Utama</h3>
+            <p class="text-xs font-medium text-[#6e6e6e]">
+                Data ini langsung ditampilkan pada tabel <strong>Waktu Latihan</strong> di halaman utama dan halaman <code>/jadwal</code> (Hari, Waktu, Lokasi).
+            </p>
+        </div>
+
+        {{-- Form Tambah Baris Baru --}}
+        <form method="POST" action="{{ route('admin.jadwal-rutin.store') }}" class="mb-5 grid grid-cols-1 gap-3 md:grid-cols-12 md:items-end">
+            @csrf
+            <div class="md:col-span-3">
+                <label class="mb-1 block text-[11px] font-bold uppercase tracking-wider text-gray-600">Hari</label>
+                <input
+                    type="text"
+                    name="hari"
+                    placeholder="Contoh: RABU"
+                    required
+                    class="w-full rounded-[10px] border border-gray-200 bg-gray-50 px-3.5 py-2 text-xs font-semibold text-gray-800 focus:border-[#f28c28] focus:bg-white focus:outline-none"
+                >
+            </div>
+            <div class="md:col-span-2">
+                <label class="mb-1 block text-[11px] font-bold uppercase tracking-wider text-gray-600">Waktu</label>
+                <input
+                    type="text"
+                    name="waktu"
+                    placeholder="Contoh: 19:00"
+                    required
+                    class="w-full rounded-[10px] border border-gray-200 bg-gray-50 px-3.5 py-2 text-xs font-semibold text-gray-800 focus:border-[#f28c28] focus:bg-white focus:outline-none"
+                >
+            </div>
+            <div class="md:col-span-5">
+                <label class="mb-1 block text-[11px] font-bold uppercase tracking-wider text-gray-600">Lokasi</label>
+                <input
+                    type="text"
+                    name="lokasi"
+                    placeholder="Contoh: LAPANGAN SDN MAMPANG 3"
+                    required
+                    class="w-full rounded-[10px] border border-gray-200 bg-gray-50 px-3.5 py-2 text-xs font-semibold text-gray-800 focus:border-[#f28c28] focus:bg-white focus:outline-none"
+                >
+            </div>
+            <div class="md:col-span-2">
+                <button
+                    type="submit"
+                    class="w-full rounded-[10px] bg-[#f28c28] px-4 py-2 text-xs font-bold text-white shadow-sm transition hover:bg-[#d97719] cursor-pointer"
+                >
+                    + Tambah
+                </button>
+            </div>
+        </form>
+
+        {{-- Daftar Baris Jadwal Rutin (Edit Inline & Hapus) --}}
+        <div class="space-y-2.5">
+            @forelse($jadwalRutin ?? [] as $jr)
+                <div class="flex flex-col gap-2 rounded-[12px] border border-gray-200 bg-gray-50/60 p-3 md:flex-row md:items-center">
+                    <form method="POST" action="{{ route('admin.jadwal-rutin.update', $jr->id) }}" class="grid flex-1 grid-cols-1 gap-2 md:grid-cols-12 md:items-center">
+                        @csrf
+                        @method('PUT')
+                        <div class="md:col-span-3">
+                            <input
+                                type="text"
+                                name="hari"
+                                value="{{ $jr->hari }}"
+                                required
+                                class="w-full rounded-[8px] border border-gray-200 bg-white px-3 py-1.5 text-xs font-bold text-[#1c211e] uppercase focus:border-[#f28c28] focus:outline-none"
+                            >
+                        </div>
+                        <div class="md:col-span-2">
+                            <input
+                                type="text"
+                                name="waktu"
+                                value="{{ $jr->waktu }}"
+                                required
+                                class="w-full rounded-[8px] border border-gray-200 bg-white px-3 py-1.5 text-xs font-semibold text-gray-800 focus:border-[#f28c28] focus:outline-none"
+                            >
+                        </div>
+                        <div class="md:col-span-5">
+                            <input
+                                type="text"
+                                name="lokasi"
+                                value="{{ $jr->lokasi }}"
+                                required
+                                class="w-full rounded-[8px] border border-gray-200 bg-white px-3 py-1.5 text-xs font-medium text-gray-800 uppercase focus:border-[#f28c28] focus:outline-none"
+                            >
+                        </div>
+                        <div class="md:col-span-2">
+                            <button
+                                type="submit"
+                                class="w-full rounded-[8px] bg-[#1c211e] px-3 py-1.5 text-xs font-bold text-white transition hover:bg-black cursor-pointer"
+                            >
+                                Simpan
+                            </button>
+                        </div>
+                    </form>
+                    <form method="POST" action="{{ route('admin.jadwal-rutin.destroy', $jr->id) }}" onsubmit="return confirm('Hapus baris jadwal halaman utama ini?');">
+                        @csrf
+                        @method('DELETE')
+                        <button
+                            type="submit"
+                            class="w-full rounded-[8px] bg-rose-50 px-3 py-1.5 text-xs font-bold text-rose-600 transition hover:bg-rose-600 hover:text-white cursor-pointer md:w-auto"
+                        >
+                            Hapus
+                        </button>
+                    </form>
+                </div>
+            @empty
+                <p class="rounded-[12px] bg-gray-50 py-5 text-center text-xs font-semibold text-gray-400">
+                    Belum ada jadwal rutin khusus. Halaman utama sementara menampilkan jadwal default (RABU &amp; SABTU).
+                </p>
+            @endforelse
+        </div>
     </div>
 
     <div class="rounded-t-[16px] bg-[#1c211e] p-5 sm:p-8 shadow-lg">

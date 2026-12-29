@@ -6,6 +6,7 @@ use App\Models\Informasi;
 use App\Models\Pertandingan;
 use App\Models\Prestasi;
 use App\Models\JadwalLatihan;
+use App\Models\JadwalRutin;
 use App\Models\Siswa;
 use Illuminate\Http\Request;
 
@@ -14,11 +15,7 @@ class PublicController extends Controller
     public function home()
     {
         $informasi = Informasi::published()->latest()->take(3)->get();
-        $jadwal = JadwalLatihan::where('status', 'terjadwal')
-            ->where('tanggal', '>=', now())
-            ->orderBy('tanggal')
-            ->take(3)
-            ->get();
+        $jadwal = JadwalRutin::orderBy('urutan')->orderBy('id')->get();
         $prestasi = Prestasi::orderBy('tanggal', 'desc')->take(4)->get();
         $pertandingan = Pertandingan::where('status', 'terjadwal')
             ->orderBy('tanggal')
@@ -43,10 +40,7 @@ class PublicController extends Controller
 
     public function jadwal()
     {
-        $jadwal = JadwalLatihan::with('kelompokUsia')
-            ->where('tanggal', '>=', now())
-            ->orderBy('tanggal')
-            ->get();
+        $jadwal = JadwalRutin::orderBy('urutan')->orderBy('id')->get();
         return view('public.jadwal', compact('jadwal'));
     }
 

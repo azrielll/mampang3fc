@@ -4,6 +4,7 @@ namespace Tests\Feature;
 
 use App\Models\Informasi;
 use App\Models\JadwalLatihan;
+use App\Models\JadwalRutin;
 use App\Models\KelompokUsia;
 use App\Models\Pelatih;
 use App\Models\Penilaian;
@@ -125,18 +126,47 @@ class BlackboxTestingTest extends TestCase
 
     public function test_pub_03_jadwal_latihan_public(): void
     {
-        $data = $this->seedBaseData();
-        JadwalLatihan::create([
-            'kelompok_usia_id' => $data['u10']->id,
-            'tanggal' => now()->addDays(2)->toDateString(),
-            'waktu_mulai' => '16:00',
-            'waktu_selesai' => '18:00',
+        $this->seedBaseData();
+        JadwalRutin::create([
+            'hari' => 'RABU',
+            'waktu' => '19:00',
             'lokasi' => 'Lapangan SDN Mampang 3',
-            'materi' => 'Passing Dasar',
-            'status' => 'terjadwal',
+            'urutan' => 1,
         ]);
 
-        $this->get('/jadwal')->assertOk()->assertSee('Lapangan SDN Mampang 3');
+        $this->get('/jadwal')->assertOk()->assertSee('RABU')->assertSee('19:00')->assertSee('Lapangan SDN Mampang 3');
+        $this->get('/')->assertOk()->assertSee('RABU')->assertSee('Lapangan SDN Mampang 3');
+    }
+
+    public function test_admin_can_manage_jadwal_rutin(): void
+    {
+        $data = $this->seedBaseData();
+
+        $this->actingAs($data['admin'])
+            ->post(route('admin.jadwal-rutin.store'), [
+                'hari' => 'KAMIS',
+                'waktu' => '16:30',
+                'lokasi' => 'Lapangan Mampang Utama',
+            ])
+            ->assertRedirect(route('admin.jadwal.index'));
+
+        $jr = JadwalRutin::where('hari', 'KAMIS')->firstOrFail();
+
+        $this->actingAs($data['admin'])
+            ->put(route('admin.jadwal-rutin.update', $jr->id), [
+                'hari' => 'JUMAT',
+                'waktu' => '17:00',
+                'lokasi' => 'Lapangan Silika',
+            ])
+            ->assertRedirect(route('admin.jadwal.index'));
+
+        $this->assertDatabaseHas('jadwal_rutin', ['id' => $jr->id, 'hari' => 'JUMAT', 'waktu' => '17:00']);
+
+        $this->actingAs($data['admin'])
+            ->delete(route('admin.jadwal-rutin.destroy', $jr->id))
+            ->assertRedirect(route('admin.jadwal.index'));
+
+        $this->assertDatabaseMissing('jadwal_rutin', ['id' => $jr->id]);
     }
 
     public function test_pub_04_search_pemain_aktif(): void

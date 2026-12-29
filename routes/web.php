@@ -28,6 +28,9 @@ Route::prefix('admin')->name('admin.')->middleware(['role:admin', 'password.chan
     Route::resource('siswa', App\Http\Controllers\Admin\SiswaController::class);
     Route::resource('pelatih', App\Http\Controllers\Admin\PelatihController::class);
     Route::resource('jadwal', App\Http\Controllers\Admin\JadwalController::class);
+    Route::post('/jadwal-rutin', [App\Http\Controllers\Admin\JadwalRutinController::class, 'store'])->name('jadwal-rutin.store');
+    Route::put('/jadwal-rutin/{jadwalRutin}', [App\Http\Controllers\Admin\JadwalRutinController::class, 'update'])->name('jadwal-rutin.update');
+    Route::delete('/jadwal-rutin/{jadwalRutin}', [App\Http\Controllers\Admin\JadwalRutinController::class, 'destroy'])->name('jadwal-rutin.destroy');
     Route::get('/presensi', [App\Http\Controllers\Admin\PresensiController::class, 'index'])->name('presensi.index');
     Route::get('/presensi/{jadwal}', [App\Http\Controllers\Admin\PresensiController::class, 'show'])->name('presensi.show');
     Route::post('/presensi/{jadwal}', [App\Http\Controllers\Admin\PresensiController::class, 'store'])->name('presensi.store');

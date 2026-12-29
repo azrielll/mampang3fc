@@ -3,7 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mampang 3 FC - Ekskul Sepak Bola SDN Mampang 3</title>
+    <title>Mampang 3 FC</title>
+    <link rel="icon" type="image/png" href="{{ asset('images/home/logo.png') }}">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
@@ -314,19 +315,17 @@
                     WAKTU LATIHAN
                 </h2>
                 <p class="mt-3 text-[13px] font-bold text-[#6e6e6e]">
-                    Lapangan SDN Mampang 3, Depok
+                    Lapangan Mini Soccer Silika Pasput
                 </p>
             </div>
 
             {{-- Right Table --}}
             <div class="lg:col-span-8 overflow-x-auto shadow-sm">
-                <table class="w-full min-w-[600px] border-collapse text-center font-display text-[11px] font-bold tracking-[1px]">
+                <table class="w-full min-w-[480px] border-collapse text-center font-display text-[11px] font-bold tracking-[1px]">
                     <thead>
                         <tr class="bg-brand-dark text-white">
-                            <th class="py-3.5 px-4 border-r border-white/15">HARI / TANGGAL</th>
+                            <th class="py-3.5 px-4 border-r border-white/15">HARI</th>
                             <th class="py-3.5 px-4 border-r border-white/15">WAKTU</th>
-                            <th class="py-3.5 px-4 border-r border-white/15">KELOMPOK</th>
-                            <th class="py-3.5 px-4 border-r border-white/15">SESI</th>
                             <th class="py-3.5 px-4">LOKASI</th>
                         </tr>
                     </thead>
@@ -334,33 +333,20 @@
                         @if(isset($jadwal) && $jadwal->count() > 0)
                             @foreach($jadwal as $index => $j)
                                 <tr class="{{ $index % 2 === 0 ? 'bg-[#bdbdbd] text-white' : 'bg-white text-black' }}">
-                                    <td class="py-2.5 px-4 uppercase">{{ $j->tanggal->translatedFormat('l, d/m/Y') }}</td>
-                                    <td class="py-2.5 px-4">{{ \Illuminate\Support\Str::substr($j->waktu_mulai, 0, 5) }}</td>
-                                    <td class="py-2.5 px-4">{{ $j->kelompokUsia->nama ?? '-' }}</td>
-                                    <td class="py-2.5 px-4 uppercase">{{ $j->materi ?? 'LATIHAN RUTIN' }}</td>
+                                    <td class="py-2.5 px-4 uppercase">{{ $j->hari }}</td>
+                                    <td class="py-2.5 px-4">{{ $j->waktu }}</td>
                                     <td class="py-2.5 px-4 uppercase">{{ $j->lokasi }}</td>
                                 </tr>
                             @endforeach
                         @else
                             <tr class="bg-[#bdbdbd] text-white">
-                                <td class="py-2.5 px-4">RABU, 04/11/2026</td>
+                                <td class="py-2.5 px-4">RABU</td>
                                 <td class="py-2.5 px-4">19:00</td>
-                                <td class="py-2.5 px-4">U-12</td>
-                                <td class="py-2.5 px-4">TEKNIK DASAR</td>
-                                <td class="py-2.5 px-4">LAPANGAN SDN MAMPANG 3</td>
-                            </tr>
-                            <tr class="bg-white text-black">
-                                <td class="py-2.5 px-4">SABTU, 07/11/2026</td>
-                                <td class="py-2.5 px-4">16:00</td>
-                                <td class="py-2.5 px-4">U-10</td>
-                                <td class="py-2.5 px-4">LATIHAN GABUNGAN</td>
                                 <td class="py-2.5 px-4">LAPANGAN MINI SOCCER SILIKA PASPUT</td>
                             </tr>
-                            <tr class="bg-[#bdbdbd] text-white">
-                                <td class="py-2.5 px-4">SABTU, 14/11/2026</td>
+                            <tr class="bg-white text-black">
+                                <td class="py-2.5 px-4">SABTU</td>
                                 <td class="py-2.5 px-4">16:00</td>
-                                <td class="py-2.5 px-4">U-12</td>
-                                <td class="py-2.5 px-4">DRIBBLING</td>
                                 <td class="py-2.5 px-4">LAPANGAN MINI SOCCER SILIKA PASPUT</td>
                             </tr>
                         @endif
